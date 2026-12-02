@@ -54,7 +54,11 @@ Visualisation claire de la filiation et de la répartition des katas exigés par
 kataweb/
 ├── index.html              # Application complète (HTML5, Tailwind, JS vanilla)
 ├── README.md               # Documentation du projet
-└── pdf/                    # Fiches officielles d'examen du club
+├── pdf/                    # Fiches officielles d'examen du club
+│   ├── ...
+└── vidéo/                  # Vidéos de démonstration des Bunkaï
+    ├── Naihanchi Sandan.mp4
+    └── pinan godan.mp4
     ├── 1B 1 barrette.pdf
     ├── 1BJ.pdf
     ├── 2J.pdf

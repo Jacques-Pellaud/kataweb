@@ -34,6 +34,22 @@
         .animate-grade-in {
             animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+        dialog:modal {
+            overscroll-behavior: contain;
+        }
+        dialog::backdrop {
+            background-color: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+        @keyframes videoCardPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+            35% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35); }
+        }
+        .video-highlight {
+            animation: videoCardPulse 1.4s ease-out;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
@@ -179,11 +195,23 @@
                                 </div>
                                 <div class="flex items-center justify-between gap-2 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-amber-200/70">
                                     <span class="text-slate-800 text-[11px] sm:text-xs">Naihanchi sandan (1 à 12)</span>
-                                    <span class="text-amber-900 font-bold text-[11px] sm:text-xs shrink-0">Marron 1</span>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" data-goto-bunkai-video="naihanchi_sandan" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition cursor-pointer" title="Voir la vidéo Bunkaï Naihanchi Sandan">
+                                            <i data-lucide="play" class="w-2.5 h-2.5"></i>
+                                            <span>Bunkaï</span>
+                                        </button>
+                                        <span class="text-amber-900 font-bold text-[11px] sm:text-xs">Marron 1</span>
+                                    </div>
                                 </div>
                                 <div class="flex items-center justify-between gap-2 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-amber-200/70">
                                     <span class="text-slate-800 text-[11px] sm:text-xs">Naihanchi sandan (Complet)</span>
-                                    <span class="text-amber-950 font-bold text-[11px] sm:text-xs shrink-0">Marron 2 • Adulte</span>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" data-goto-bunkai-video="naihanchi_sandan" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition cursor-pointer" title="Voir la vidéo Bunkaï Naihanchi Sandan">
+                                            <i data-lucide="play" class="w-2.5 h-2.5"></i>
+                                            <span>Bunkaï</span>
+                                        </button>
+                                        <span class="text-amber-950 font-bold text-[11px] sm:text-xs">Marron 2 • Adulte</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -215,7 +243,13 @@
                                 </div>
                                 <div class="flex items-center justify-between gap-2 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl border border-sky-200/70">
                                     <span class="text-slate-800 text-[11px] sm:text-xs">5. Pinan godan</span>
-                                    <span class="text-indigo-700 font-bold text-[11px] sm:text-xs shrink-0">Bleue 2 &rarr; M2 / Adulte</span>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" data-goto-bunkai-video="pinan_godan" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition cursor-pointer" title="Voir la vidéo Bunkaï Pinan Godan">
+                                            <i data-lucide="play" class="w-2.5 h-2.5"></i>
+                                            <span>Bunkaï</span>
+                                        </button>
+                                        <span class="text-indigo-700 font-bold text-[11px] sm:text-xs">Bleue 2 &rarr; M2 / Adulte</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -265,6 +299,18 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- BUNKAI VIDEOS SECTION -->
+            <div id="bunkai-videos-section" class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="mb-5 sm:mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 mb-2.5">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i> Applications martiales
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">Vidéos des Bunkaï</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Démonstrations vidéo des applications (Bunkaï) avec partenaire pour préparer les passages de grade.</p>
+                </div>
+                <div id="bunkai-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
             </div>
         </section>
 
@@ -327,9 +373,50 @@
                     </div>
                 </div>
             </div>
+
+            <!-- BUNKAI VIDEOS SECTION -->
+            <div id="bunkai-videos-section" class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="mb-5 sm:mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200 mb-2.5">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i> Applications martiales
+                    </span>
+                    <h2 class="text-xl sm:text-3xl font-black text-slate-900 tracking-tight">Vidéos des Bunkaï</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Démonstrations vidéo des applications (Bunkaï) avec partenaire pour préparer les passages de grade.</p>
+                </div>
+                <div id="bunkai-videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
+            </div>
         </section>
 
     </main>
+
+    <!-- MODAL VIDEO PLAYER FOR BELT TAB LINKS -->
+    <dialog id="bunkai-video-dialog" closedby="any" aria-labelledby="bunkai-dialog-title" class="w-[calc(100%-1.5rem)] max-w-3xl rounded-2xl sm:rounded-3xl bg-white p-0 shadow-2xl border border-slate-200 overflow-hidden m-auto">
+        <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-50 text-red-700 border border-red-200 mb-1">
+                    <i data-lucide="video" class="w-3 h-3"></i> Vidéo Bunkaï
+                </span>
+                <h1 id="bunkai-dialog-title" class="text-base sm:text-xl font-black text-slate-900 truncate">Bunkaï</h1>
+            </div>
+            <form method="dialog">
+                <button type="submit" autofocus aria-label="Fermer la vidéo" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4">
+            <div class="rounded-xl sm:rounded-2xl overflow-hidden bg-slate-950 border border-slate-200">
+                <video id="bunkai-dialog-player" controls playsinline preload="metadata" width="640" height="352" class="w-full h-auto aspect-[640/352] block"></video>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p id="bunkai-dialog-desc" class="text-xs sm:text-sm text-slate-600"></p>
+                <button type="button" id="bunkai-dialog-goto-tree" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs font-bold transition shrink-0 cursor-pointer">
+                    <i data-lucide="git-fork" class="w-3.5 h-3.5 text-red-600"></i>
+                    <span>Voir dans l'onglet Katas</span>
+                </button>
+            </div>
+        </div>
+    </dialog>
 
     <!-- FOOTER -->
     <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 mt-6 sm:mt-8 border-t border-slate-200 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500">
@@ -623,7 +710,7 @@
                 objectives: [
                     { id: 'bl2-1', type: 'Enchaînement', jp: 'Mawashi geri - chudan gyaku tsuki', fr: 'Coup de pied circulaire suivi d’un coup de poing opposé au niveau moyen.' },
                     { id: 'bl2-2', type: 'Kata', jp: 'Pinan godan (jusqu’à 11)', fr: 'Kata Pinan godan jusqu’au 11ème mouvement.' },
-                    { id: 'bl2-3', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan', fr: '2 applications du kata Pinan godan.' },
+                    { id: 'bl2-3', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan', fr: '2 applications du kata Pinan godan.', bunkaiVideo: 'pinan_godan' },
                     { id: 'bl2-4', type: 'Kihon', jp: 'Kihon ichi et ni', fr: '1er et 2ème Kihon.' }
                 ]
             },
@@ -640,7 +727,7 @@
                 objectives: [
                     { id: 'bm-1', type: 'Enchaînement', jp: 'Yoko geri - uraken uchi', fr: 'Coup de pied latéral suivi d’un revers du poing.' },
                     { id: 'bm-2', type: 'Kata', jp: 'Pinan godan (Complet)', fr: 'Kata Pinan godan complet.' },
-                    { id: 'bm-3', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan avec projection', fr: '2 applications du kata Pinan godan avec projection.' },
+                    { id: 'bm-3', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan avec projection', fr: '2 applications du kata Pinan godan avec projection.', bunkaiVideo: 'pinan_godan' },
                     { id: 'bm-4', type: 'Kihon', jp: 'Kihon san', fr: '3ème Kihon.' }
                 ]
             },
@@ -658,7 +745,7 @@
                     { id: 'm1-1', type: 'Enchaînement', jp: 'Mae geri - jodan oie tsuki', fr: 'Coup de pied avant suivi d’un coup de poing avant haut.' },
                     { id: 'm1-2', type: 'Enchaînement', jp: 'Mawashi geri - chudan gyaku tsuki', fr: 'Coup de pied circulaire suivi d’un coup de poing opposé moyen.' },
                     { id: 'm1-3', type: 'Kata', jp: 'Naihanchi sandan (jusqu’à 12)', fr: 'Kata Naihanchi sandan jusqu’au 12ème mouvement.' },
-                    { id: 'm1-4', type: 'Bunkaï', jp: '2 Bunkaïs du Naihanchi sandan', fr: '2 applications du kata Naihanchi sandan.' },
+                    { id: 'm1-4', type: 'Bunkaï', jp: '2 Bunkaïs du Naihanchi sandan', fr: '2 applications du kata Naihanchi sandan.', bunkaiVideo: 'naihanchi_sandan' },
                     { id: 'm1-5', type: 'Kata', jp: 'Pinan godan (Complet)', fr: 'Kata Pinan godan complet.' }
                 ]
             },
@@ -676,9 +763,9 @@
                 objectives: [
                     { id: 'm2-1', type: 'Enchaînement', jp: 'Yoko geri - jodan uraken uchi', fr: 'Coup de pied avec le tranchant du pied (hauteur poitrine) suivi d’un revers du poing haut.' },
                     { id: 'm2-2', type: 'Kata', jp: 'Naihanchi sandan (Complet)', fr: 'Kata Naihanchi sandan complet.' },
-                    { id: 'm2-3', type: 'Bunkaï', jp: '2 Bunkaïs du Naihanchi sandan', fr: '2 applications du kata Naihanchi sandan.' },
+                    { id: 'm2-3', type: 'Bunkaï', jp: '2 Bunkaïs du Naihanchi sandan', fr: '2 applications du kata Naihanchi sandan.', bunkaiVideo: 'naihanchi_sandan' },
                     { id: 'm2-4', type: 'Kata', jp: 'Pinan godan (Complet)', fr: 'Kata Pinan godan complet.' },
-                    { id: 'm2-5', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan', fr: '2 applications du kata Pinan godan.' },
+                    { id: 'm2-5', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan', fr: '2 applications du kata Pinan godan.', bunkaiVideo: 'pinan_godan' },
                     { id: 'm2-6', type: 'Kata Supérieur', jp: 'Kusanku sho', fr: 'Kata Kusanku sho.' },
                     { id: 'm2-7', type: 'Engagement', jp: '3 stages de karaté', fr: 'Participation à 3 stages de karaté.' }
                 ]
@@ -698,9 +785,9 @@
                     { id: 'ma-1', type: 'Pieds', jp: 'Mae geri, Mawashi geri, Yoko geri', fr: 'Les 3 coups de pied (avant, circulaire, latéral).' },
                     { id: 'ma-2', type: 'Enchaînement', jp: 'Yoko geri - jodan uraken uchi', fr: 'Coup de pied latéral suivi d’un revers du poing haut.' },
                     { id: 'ma-3', type: 'Kata', jp: 'Naihanchi sandan (Complet)', fr: 'Kata Naihanchi sandan complet.' },
-                    { id: 'ma-4', type: 'Bunkaï', jp: '2 Bunkaïs du Naihanchi sandan', fr: '2 applications du kata Naihanchi sandan.' },
+                    { id: 'ma-4', type: 'Bunkaï', jp: '2 Bunkaïs du Naihanchi sandan', fr: '2 applications du kata Naihanchi sandan.', bunkaiVideo: 'naihanchi_sandan' },
                     { id: 'ma-5', type: 'Kata', jp: 'Pinan godan (Complet)', fr: 'Kata Pinan godan complet.' },
-                    { id: 'ma-6', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan', fr: '2 applications du kata Pinan godan.' },
+                    { id: 'ma-6', type: 'Bunkaï', jp: '2 Bunkaïs du Pinan godan', fr: '2 applications du kata Pinan godan.', bunkaiVideo: 'pinan_godan' },
                     { id: 'ma-7', type: 'Kata Supérieur', jp: 'Kusanku sho', fr: 'Kata Kusanku sho à savoir faire.' },
                     { id: 'ma-8', type: 'Engagement', jp: '3 stages de karaté', fr: 'Participation à 3 stages de karaté.' }
                 ]
@@ -964,6 +1051,21 @@
                 const statusIdx = objectiveProgress[obj.id] || 0;
                 const status = STATUS_LEVELS[statusIdx];
                 const isDone = statusIdx === 3;
+                const video = obj.bunkaiVideo ? BUNKAI_VIDEOS[obj.bunkaiVideo] : null;
+                const videoLinksHtml = video ? `
+                    <div class="flex flex-wrap items-center gap-2 pt-1.5">
+                        <button type="button" data-open-bunkai-video="${video.id}"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs active:scale-95 cursor-pointer">
+                            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                            <span>Voir la vidéo Bunkaï (${video.duration})</span>
+                        </button>
+                        <button type="button" data-goto-bunkai-video="${video.id}"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold transition cursor-pointer">
+                            <i data-lucide="git-fork" class="w-3.5 h-3.5 text-red-600"></i>
+                            <span>Onglet Katas</span>
+                        </button>
+                    </div>
+                ` : '';
 
                 return `
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 ${isDone ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-200/90 hover:border-slate-300 shadow-sm'}">
@@ -977,6 +1079,7 @@
                                 ${obj.jp}
                             </h4>
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${obj.fr}</p>
+                            ${videoLinksHtml}
                         </div>
 
                         <button type="button" onclick="cycleObjectiveStatus('${obj.id}')"
@@ -1147,9 +1250,181 @@
             lucide.createIcons();
         }
 
+        // =========================================================================
+        // 2B. BUNKAI VIDEOS METADATA & HELPERS
+        // =========================================================================
+        const BUNKAI_VIDEOS = {
+            pinan_godan: {
+                id: 'pinan_godan',
+                kataName: 'Pinan Godan',
+                jpName: '平安五段',
+                title: 'Bunkaï — Pinan Godan',
+                description: 'Applications (Bunkaï) du kata Pinan Godan avec partenaire.',
+                fileName: 'pinan godan.mp4',
+                duration: '0:37',
+                width: 640,
+                height: 352,
+                belts: ['Bleue 2', 'Bleue / Marron', 'Marron 2', 'Marron Adulte']
+            },
+            naihanchi_sandan: {
+                id: 'naihanchi_sandan',
+                kataName: 'Naihanchi Sandan',
+                jpName: 'ナイハンチ三段',
+                title: 'Bunkaï — Naihanchi Sandan',
+                description: 'Applications (Bunkaï) du kata Naihanchi Sandan avec partenaire.',
+                fileName: 'Naihanchi Sandan.mp4',
+                duration: '1:01',
+                width: 640,
+                height: 352,
+                belts: ['Marron 1', 'Marron 2', 'Marron Adulte']
+            }
+        };
+
+        function getBunkaiVideoSrc(video) {
+            return `./${encodeURIComponent('vidéo')}/${encodeURIComponent(video.fileName)}`;
+        }
+
+        function renderBunkaiVideos() {
+            const grid = document.getElementById('bunkai-videos-grid');
+            if (!grid) return;
+
+            grid.innerHTML = Object.values(BUNKAI_VIDEOS).map(video => {
+                const src = getBunkaiVideoSrc(video);
+                const beltsHtml = video.belts.map(b =>
+                    `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${b}</span>`
+                ).join('');
+
+                return `
+                    <article id="bunkai-card-${video.id}" class="rounded-2xl bg-slate-50/80 border border-slate-200 p-4 sm:p-5 flex flex-col gap-3.5 transition-shadow">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${video.title}</h3>
+                                    <span class="font-jp text-xs font-bold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-md">${video.jpName}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">${video.description}</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-slate-700 shrink-0">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-red-600"></i>
+                                ${video.duration}
+                            </span>
+                        </div>
+
+                        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-200">
+                            <video controls loading="lazy" preload="metadata" playsinline width="${video.width}" height="${video.height}" class="w-full h-auto aspect-[640/352] block">
+                                <source src="${src}" type="video/mp4">
+                                Ton navigateur ne prend pas en charge la lecture vidéo HTML5.
+                            </video>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-bold text-slate-500 mr-0.5">Grades :</span>
+                                ${beltsHtml}
+                            </div>
+                            <a href="${src}" download="${video.fileName}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition">
+                                <i data-lucide="download" class="w-3.5 h-3.5 text-red-600"></i>
+                                <span>Télécharger (.mp4)</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        let activeDialogVideoKey = null;
+
+        function openBunkaiVideoDialog(videoKey) {
+            const video = BUNKAI_VIDEOS[videoKey];
+            const dialog = document.getElementById('bunkai-video-dialog');
+            const player = document.getElementById('bunkai-dialog-player');
+            const titleEl = document.getElementById('bunkai-dialog-title');
+            const descEl = document.getElementById('bunkai-dialog-desc');
+            if (!video || !dialog || !player) return;
+
+            activeDialogVideoKey = videoKey;
+            titleEl.textContent = `${video.title} (${video.duration})`;
+            descEl.textContent = `${video.description} Grades concernés : ${video.belts.join(', ')}.`;
+
+            const src = getBunkaiVideoSrc(video);
+            if (player.getAttribute('src') !== src) {
+                player.setAttribute('src', src);
+                player.load();
+            }
+
+            dialog.showModal();
+            lucide.createIcons();
+        }
+
+        function goToBunkaiVideo(videoKey) {
+            const dialog = document.getElementById('bunkai-video-dialog');
+            if (dialog && dialog.open) {
+                dialog.close();
+            }
+            switchMainView('tree');
+
+            requestAnimationFrame(() => {
+                const card = document.getElementById(`bunkai-card-${videoKey}`);
+                if (!card) return;
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.remove('video-highlight');
+                void card.offsetWidth;
+                card.classList.add('video-highlight');
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             renderBeltSelector();
             renderGrade();
+            renderBunkaiVideos();
+
+            const dialog = document.getElementById('bunkai-video-dialog');
+            const player = document.getElementById('bunkai-dialog-player');
+            const gotoTreeBtn = document.getElementById('bunkai-dialog-goto-tree');
+
+            if (dialog) {
+                dialog.addEventListener('close', () => {
+                    if (player) {
+                        player.pause();
+                    }
+                    dialog.returnValue = '';
+                });
+
+                // Light-dismiss fallback for browsers without native <dialog closedby="any">
+                if (!('closedBy' in HTMLDialogElement.prototype)) {
+                    const isOutsideDialog = (e) => {
+                        const r = dialog.getBoundingClientRect();
+                        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                    };
+                    let pressedOutside = false;
+                    dialog.addEventListener('pointerdown', (e) => {
+                        pressedOutside = isOutsideDialog(e);
+                    });
+                    dialog.addEventListener('pointerup', (e) => {
+                        if (pressedOutside && isOutsideDialog(e)) dialog.close();
+                    });
+                }
+            }
+
+            if (gotoTreeBtn) {
+                gotoTreeBtn.addEventListener('click', () => {
+                    if (activeDialogVideoKey) {
+                        goToBunkaiVideo(activeDialogVideoKey);
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                const openBtn = e.target.closest('[data-open-bunkai-video]');
+                if (openBtn) {
+                    openBunkaiVideoDialog(openBtn.dataset.openBunkaiVideo);
+                    return;
+                }
+                const gotoBtn = e.target.closest('[data-goto-bunkai-video]');
+                if (gotoBtn) {
+                    goToBunkaiVideo(gotoBtn.dataset.gotoBunkaiVideo);
+                }
+            });
         });
     </script>
 </body>
