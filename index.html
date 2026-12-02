@@ -1247,6 +1247,9 @@
             });
 
             document.getElementById('belt-strip-container').classList.toggle('hidden', viewName !== 'grade');
+            if (viewName === 'tree') {
+                renderBunkaiVideos();
+            }
             lucide.createIcons();
         }
 
@@ -1286,7 +1289,8 @@
 
         function renderBunkaiVideos() {
             const grid = document.getElementById('bunkai-videos-grid');
-            if (!grid) return;
+            if (!grid || grid.dataset.rendered === '1') return;
+            grid.dataset.rendered = '1';
 
             grid.innerHTML = Object.values(BUNKAI_VIDEOS).map(video => {
                 const src = getBunkaiVideoSrc(video);
@@ -1311,8 +1315,7 @@
                         </div>
 
                         <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-200">
-                            <video controls loading="lazy" preload="metadata" playsinline width="${video.width}" height="${video.height}" class="w-full h-auto aspect-[640/352] block">
-                                <source src="${src}" type="video/mp4">
+                            <video controls preload="metadata" playsinline src="${src}" width="${video.width}" height="${video.height}" class="w-full h-auto aspect-[640/352] block">
                                 Ton navigateur ne prend pas en charge la lecture vidéo HTML5.
                             </video>
                         </div>
@@ -1376,7 +1379,6 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderBeltSelector();
             renderGrade();
-            renderBunkaiVideos();
 
             const dialog = document.getElementById('bunkai-video-dialog');
             const player = document.getElementById('bunkai-dialog-player');
